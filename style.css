@@ -12,7 +12,7 @@
 /*Primary colors*/
 :root{
     --bg-color:navy;
-    --second-bg-color:#323946;
+    --second-bg-color: orange;
     --text-color:yellow;
     --main-color:#0ef;
 }
@@ -52,6 +52,7 @@ section{
 .home-img img{
     width: 35vw;
     animation: floatImage 3s ease-in-out infinite;
+    border-radius: 50%;
 }
 @keyframes floatImage{
     0%{
@@ -89,15 +90,34 @@ section{
 }
 .navbar{
     font-size: 1.7rem;
-    color: var(--text-color);
+    color: var(--second-bg-color);
     margin-left: 4rem;
-}
-.nav-links{
-    gap: 3px;
+    gap: 90px;
+    font-weight: bold;
+    font-size: 22px;
 }
 .navbar a:hover,
 .navbar a.active{
     color: var(--main-color);
+}
+.nav-links{
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 40px;
+}
+.nav-links a{
+    color: var(--text-color);
+    font-weight: bold;
+    transition: 0.4s ease;
+    font-size: 22px;
+}
+.nav-links a:hover{
+    color: var(--main-color);
+    text-shadow: 0 0 15px var(--main-color),
+                 0 0 30px var(--main-color),
+                 0 0 45px var(--main-color);
+    transform: translateY(-5px);
 }
 .home{
     display: flex;
@@ -125,23 +145,37 @@ span{
     color: var(--main-color)
 }
 .social-media{
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     justify-content: center;
-    align-items: center;
-    width: 4rem;
-    height: 4rem;
-    background: transparent;
-    border: .2rem solid var(--main-color);
-    font-size: 2rem;
-    color: var(--main-color);
-    margin: 3rem 1.5rem 3rem;
-    transition: 5s ease-in-out;
-    text-decoration: none;
+    gap: 30px;
+    font-size: 30px;
+    color: rgb(6, 253, 27);
+    position: relative;
+    transition: 0.4s ease;
+    animation: floatIcons 3s ease-in-out infinite;
+}
+/* float animation for social media icons */
+@keyframes floatIcons{
+    0%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-10px);
+    }
+    100%{
+        transform: translateY(0);
+    }
 }
 .social-media a:hover{
-    background: var(--main-color);
-    color: var(--second-bg-color);
-    box-shadow: 0 0 1rem var(--main-color);
+    transform: translateY(0px);
+    color: var(--main-color);
+    text-shadow: 0 0 15px var(--main-color),
+                 0 0 30px var(--main-color),
+                 0 0 45px var(--main-color);
+}
+.social-media i{
+    transform: scale(1.2);
 }
 .btn{
     display: inline-block;
@@ -158,20 +192,22 @@ span{
 /*about*/
 .about{
     display: flex;
-    justify-content: center;
+    justify-content: right;
     align-items: center;
     gap: 2rem;
     background-color: var(--second-bg-color);
 }
 .about-img img{
     width: 35vw;
+    animation: floatImage 3s ease-in-out infinite;
+    border-radius: 50%;
 }
 .heading{
-    text-align: center;
+    text-align: left;
     font-size: 4.5rem;
 }
 about-content h2{
-    text-align: left;
+    text-align: bottom-left;
     line-height: 1.2;
 }
 .about-content h3{
@@ -194,7 +230,7 @@ about-content h2{
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 3rem;
 }
 .service-container .services-box{
     flex: 1 1 30rem;
@@ -222,7 +258,7 @@ about-content h2{
 .home-img{
     width: 300px;
     border-radius: 50%;
-    border: 5px solid;
+    
 }
 /*contact design*/
 .contact h2{
